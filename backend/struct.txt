@@ -1,0 +1,45 @@
+backend/
+├── cmd/
+│   └── server/
+│       └── main.go
+├── internal/
+│   ├── config/
+│   │   └── config.go
+│   ├── models/
+│   │   ├── user.go
+│   │   ├── event.go
+│   │   ├── news.go
+│   │   └── team.go
+│   ├── repository/
+│   │   ├── user_repo.go
+│   │   ├── event_repo.go
+│   │   ├── news_repo.go
+│   │   └── team_repo.go
+│   ├── service/
+│   │   ├── auth_service.go
+│   │   ├── user_service.go
+│   │   ├── event_service.go
+│   │   ├── news_service.go
+│   │   └── team_service.go
+│   ├── handler/
+│   │   ├── auth_handler.go
+│   │   ├── user_handler.go
+│   │   ├── event_handler.go
+│   │   ├── news_handler.go
+│   │   └── team_handler.go
+│   ├── middleware/
+│   │   ├── auth.go
+│   │   ├── admin.go
+│   │   ├── logger.go
+│   │   ├── cors.go
+│   │   └── recovery.go
+│   └── database/
+│       |── connect.go
+|       └── migrate.go 
+├── pkg/
+│   └── errors/
+│       └── errors.go
+├── .env
+├── .env.example
+├── go.mod
+└── go.sum

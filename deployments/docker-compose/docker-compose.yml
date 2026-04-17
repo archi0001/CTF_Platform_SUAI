@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: ctf-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ctf
+    ports:
+      - "5433:5432"
+    volumes:
+      - ctf_postgres_data:/var/lib/postgresql/data
+    networks:
+      - reverse-proxy-net
+
+  ctf-backend:
+    build:
+      context: ../..
+      dockerfile: deployments/backend/Dockerfile.backend
+    container_name: ctf-backend
+    restart: always
+    env_file:
+      - .env.backend
+    depends_on:
+      - postgres
+    ports:
+      - "8041:8040"
+    networks:
+      - reverse-proxy-net
+
+  ctf-frontend:
+    build:
+      context: ../..
+      dockerfile: deployments/frontend/Dockerfile.frontend
+    container_name: ctf-frontend
+    restart: always
+    env_file:
+      - .env.frontend
+    depends_on:
+      - ctf-backend
+    networks:
+      - reverse-proxy-net
+
+volumes:
+  ctf_postgres_data:
+
+networks:
+  reverse-proxy-net:
+    external: true

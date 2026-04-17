@@ -1,0 +1,322 @@
+.adminPage {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+
+/* ================= HEADER ================= */
+
+.header {
+  margin-bottom: 3rem;
+}
+
+.header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #38bdf8;
+
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+}
+
+.header p {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: rgba(226, 232, 240, 0.7);
+}
+
+/* ================= GRID ================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* ================= CARD ================= */
+
+.card {
+  position: relative;
+
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(12px);
+
+  border-radius: 16px;
+  padding: 1.5rem;
+
+  border: 1px solid rgba(125, 211, 252, 0.12);
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.4);
+
+  transition: all 0.25s ease;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* мягкое свечение при ховере */
+.card:hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(125, 211, 252, 0.25);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(56, 189, 248, 0.15);
+}
+
+/* ================= TEXT ================= */
+
+.card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.card p {
+  font-size: 0.85rem;
+  color: rgba(148, 163, 184, 0.7);
+  line-height: 1.4;
+}
+
+/* ================= BUTTONS ================= */
+
+.primaryButton {
+  margin-top: auto;
+
+  padding: 0.55rem 1.1rem;
+  border-radius: 10px;
+
+  border: 1px solid rgba(56, 189, 248, 0.4);
+
+  background: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0.2),
+    rgba(14, 165, 233, 0.15)
+  );
+
+  color: #38bdf8;
+  font-weight: 600;
+  font-size: 0.9rem;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+
+  box-shadow:
+    inset 0 0 8px rgba(56, 189, 248, 0.08);
+}
+
+.primaryButton:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 0 20px rgba(56, 189, 248, 0.6),
+    inset 0 0 10px rgba(56, 189, 248, 0.15);
+
+  border-color: rgba(56, 189, 248, 0.7);
+}
+
+.primaryButton:active {
+  transform: scale(0.97);
+}
+
+/* secondary */
+
+.secondaryButton {
+  margin-top: auto;
+
+  padding: 0.55rem 1.1rem;
+  border-radius: 10px;
+
+  border: 1px solid rgba(148, 163, 184, 0.3);
+
+  background: rgba(148, 163, 184, 0.08);
+
+  color: rgba(226, 232, 240, 0.9);
+  font-size: 0.9rem;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.secondaryButton:hover {
+  background: rgba(148, 163, 184, 0.15);
+
+  border-color: rgba(148, 163, 184, 0.5);
+}
+
+.secondaryButton:active {
+  transform: scale(0.97);
+}
+
+/* ================= MODAL ================= */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.modalBox {
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.98));
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  border-radius: 20px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(56, 189, 248, 0.1);
+}
+
+.modalTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #38bdf8;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.label {
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.input {
+  padding: 0.75rem 1rem;
+  background: rgba(15, 23, 42, 0.8);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.input:focus {
+  outline: none;
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+}
+
+.input option {
+  background: #0f172a;
+}
+
+.textarea {
+  padding: 0.75rem 1rem;
+  background: rgba(15, 23, 42, 0.8);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  resize: vertical;
+  transition: border-color 0.2s;
+  font-family: inherit;
+  width: 100%;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+}
+
+.modalButtons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.error {
+  color: #f87171;
+  font-size: 0.9rem;
+}
+
+.successMsg {
+  color: #4ade80;
+  font-size: 0.9rem;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.deleteButton {
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.deleteButton:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: #ef4444;
+  transform: translateY(-1px);
+}
+
+.newsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.newsListItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 12px;
+}
+
+.newsListInfo h4 {
+  margin: 0;
+  color: #e2e8f0;
+  font-size: 1rem;
+}
+
+.newsListInfo span {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .adminPage {
+    padding: 4rem 1rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
